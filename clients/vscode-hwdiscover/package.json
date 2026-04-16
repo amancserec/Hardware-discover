@@ -1,0 +1,49 @@
+{
+  "name": "hwdiscover-tools",
+  "displayName": "hwdiscover Tools",
+  "description": "Monitor and troubleshoot hwdiscover from VS Code",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:hwdiscover.health",
+    "onCommand:hwdiscover.platformProfile"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "hwdiscover.health",
+        "title": "hwdiscover: Check Health"
+      },
+      {
+        "command": "hwdiscover.platformProfile",
+        "title": "hwdiscover: Show Platform Profile"
+      }
+    ],
+    "configuration": {
+      "title": "hwdiscover",
+      "properties": {
+        "hwdiscover.apiBaseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8765",
+          "description": "Base URL for hwdiscover API"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.4.5"
+  }
+}

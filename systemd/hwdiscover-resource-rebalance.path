@@ -1,0 +1,11 @@
+[Unit]
+Description=Trigger hwdiscover rebalance on hardware state changes
+
+[Path]
+PathChanged=/sys/devices/system/cpu/online
+PathChanged=/sys/class/power_supply
+PathChanged=/sys/class/thermal
+Unit=hwdiscover-resource-rebalance.service
+
+[Install]
+WantedBy=multi-user.target

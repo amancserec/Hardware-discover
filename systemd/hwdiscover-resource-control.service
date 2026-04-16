@@ -1,0 +1,20 @@
+[Unit]
+Description=hwdiscover Dynamic Resource Control
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/hwdiscover resource-daemon --interval 10 --workload productivity
+Restart=always
+RestartSec=3
+User=root
+Group=root
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/run /var/lib/hwdiscover
+
+[Install]
+WantedBy=multi-user.target

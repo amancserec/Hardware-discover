@@ -1,0 +1,14 @@
+[Unit]
+Description=hwdiscover Resource Rebalance Trigger
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/hwdiscover resource-control --workload productivity
+User=root
+Group=root
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/run /var/lib/hwdiscover
