@@ -2,6 +2,8 @@
 
 `hwdiscover` is a Linux hardware discovery daemon and API for inventorying, profiling, and monitoring system components.
 
+The repository now also includes a native C implementation for a lower-overhead scan and SQLite persistence path in `c-core/`.
+
 It now also includes an AI-assisted optimization engine that selects workload-aware policies, validates safety limits, and records learning history for future tuning.
 It also includes a hardware-aware kernel configuration generator that can read scan snapshots and emit optimized `.config` files with conservative fallbacks.
 It now includes a dynamic systemd resource control engine that scales CPU, memory, I/O, and GPU budgets from detected hardware and runtime thermal/power state.
@@ -184,6 +186,7 @@ Linux Kernel with Enhanced Virtualization
 
 ## Layout
 
+- `c-core/` contains the native C rewrite baseline (`scan` + `export`) with SQLite-backed snapshot persistence.
 - `src/hwdiscover/collectors.py` discovers hardware from sysfs, procfs, and common Linux tools.
 - `src/hwdiscover/benchmarks.py` runs component benchmarks.
 - `src/hwdiscover/database.py` stores snapshots and baselines.
@@ -265,6 +268,46 @@ hwdiscover daemon --interval 10 --api 127.0.0.1:8765
 hwdiscover export --output inventory.json
 ```
 
+### Native C Core (Fast Path)
+
+Build with GCC:
+
+```bash
+cd c-core
+mkdir -p build
+gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude src/main.c src/collectors.c src/database.c src/snapshot.c src/policies.c src/api_server.c -lsqlite3 -lws2_32 -o build/hwdiscover-c
+```
+
+Run representative commands:
+
+```bash
+./build/hwdiscover-c scan --db ../hwdiscover.sqlite3
+./build/hwdiscover-c export --db ../hwdiscover.sqlite3
+./build/hwdiscover-c cpuopt --mode performance --format json
+./build/hwdiscover-c unified-resource --goal productivity --mode balanced --format json
+./build/hwdiscover-c ai --goal general --mode balanced --format text
+./build/hwdiscover-c serve --host 127.0.0.1 --port 8765 --db ../hwdiscover.sqlite3
+```
+
+API examples:
+
+```text
+GET  /api/v1/health
+GET  /api/v1/inventory
+POST /api/v1/rescan
+GET  /api/v1/cpu-policy?mode=performance
+GET  /api/v1/unified-resource-policy?goal=focus&mode=performance
+GET  /api/v1/ai-assistant?goal=general&mode=balanced&prompt=diagnose
+```
+
+Notes:
+
+- Linux: reads from `/proc` and kernel syscalls for hardware inventory.
+- Windows: uses Win32 APIs for host, CPU, memory, architecture, and socket serving.
+- The C CLI now covers full command routing, native policy scoring fields, and a native HTTP API surface for key endpoints.
+- CMake now builds installable alias executables matching script-style command names.
+- Deep parity work still remains for long-running daemon behavior, full endpoint equivalence, and advanced algorithmic internals from each Python policy engine.
+
 OpenRouter setup example:
 
 ```bash
@@ -272,8 +315,35 @@ export OPENROUTER_API_KEY="<your-openrouter-api-key>"
 export OPENROUTER_MODEL="openai/gpt-4o-mini"
 ```
 
-## API
 
+
+## Combined Automation
+
+Run both project automations in one command:
+
+```powershell
+.\run-all.bat
+```
+
+This runs the Hardware Discovery one-time workflow first, then builds the attached `automaton-main` project.
+
+Optional runtime/service flags:
+
+```powershell
+.\run-all.bat -StartHardwareApi -StartAutomatonRuntime
+```
+
+Individual entrypoints remain available if you want only one side:
+
+```powershell
+.\start-once.bat
+.\automaton-main.bat
+```
+
+Default attached project path:
+`C:\Users\ASUS\Downloads\automaton-main\automaton-main`
+
+## API
 - `GET /api/v1/inventory`
 - `GET /api/v1/health`
 - `GET /api/v1/platform-profile`
@@ -552,3 +622,15 @@ See `systemd/README.md` for installation and enablement steps.
 ## Kernel module note
 
 The kernel module in `kmod/` is intentionally minimal. Hardware discovery and profiling are implemented in userspace because that is where broad device introspection, benchmarking, and persistence are practical. The module acts as an optional kernel-facing integration point and requires Linux kernel headers to build.
+
+
+
+
+C packaging transition:
+- Python script hwdiscover now launches the C binary when installed from Python packaging.
+- Use hwdiscover-python if you need the legacy Python CLI explicitly.
+
+
+OpenRouter AI integration (C):
+- C ai command now supports OpenRouter when OPENROUTER_API_KEY is set in environment.
+- Default model is google/gemma-4-31b-it:free and can be overridden with OPENROUTER_MODEL.

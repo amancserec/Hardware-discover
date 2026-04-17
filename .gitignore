@@ -12,3 +12,5 @@ build/
 *.sqlite3
 clients/mobile-app/.expo/
 src/hwdiscover.egg-info/
+automation-output/
+.env.local

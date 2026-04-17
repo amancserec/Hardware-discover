@@ -1,0 +1,287 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "build-c-core-gcc",
+			"type": "shell",
+			"command": "gcc",
+			"args": [
+				"-std=c11",
+				"-Wall",
+				"-Wextra",
+				"-Wpedantic",
+				"-Ic-core/include",
+				"c-core/src/main.c",
+				"c-core/src/collectors.c",
+				"c-core/src/database.c",
+				"c-core/src/snapshot.c",
+				"-lsqlite3",
+				"-o",
+				"c-core/build/hwdiscover-c.exe"
+			],
+			"group": "build"
+		},
+		{
+			"label": "build-c-core-gcc",
+			"type": "shell",
+			"command": "gcc",
+			"args": [
+				"-std=c11",
+				"-Wall",
+				"-Wextra",
+				"-Wpedantic",
+				"-Ic-core/include",
+				"c-core/src/main.c",
+				"c-core/src/collectors.c",
+				"c-core/src/database.c",
+				"c-core/src/snapshot.c",
+				"c-core/src/policies.c",
+				"-lsqlite3",
+				"-o",
+				"c-core/build/hwdiscover-c.exe"
+			],
+			"group": "build"
+		},
+		{
+			"label": "build",
+			"type": "shell",
+			"command": "msbuild",
+			"args": [
+				"/property:GenerateFullPaths=true",
+				"/t:build",
+				"/consoleloggerparameters:NoSummary"
+			],
+			"group": "build"
+		},
+		{
+			"label": "build-c-core-gcc",
+			"type": "shell",
+			"command": "gcc",
+			"args": [
+				"-std=c11",
+				"-Wall",
+				"-Wextra",
+				"-Wpedantic",
+				"-Ic-core/include",
+				"c-core/src/main.c",
+				"c-core/src/collectors.c",
+				"c-core/src/database.c",
+				"c-core/src/snapshot.c",
+				"c-core/src/policies.c",
+				"-lsqlite3",
+				"-o",
+				"c-core/build/hwdiscover-c.exe"
+			],
+			"group": "build"
+		},
+		{
+			"label": "build-c-core-gcc-v2",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"prepare"
+			],
+			"group": "build"
+		},
+		{
+			"label": "noop",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"noop"
+			]
+		},
+		{
+			"label": "ignore-me",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"ignore"
+			]
+		},
+		{
+			"label": "placeholder",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"placeholder"
+			]
+		},
+		{
+			"label": "placeholder2",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"ok"
+			]
+		},
+		{
+			"label": "stop",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"stop"
+			]
+		},
+		{
+			"label": "final-stop",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"done"
+			]
+		},
+		{
+			"label": "s",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"s"
+			]
+		},
+		{
+			"label": "x1",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"x1"
+			]
+		},
+		{
+			"label": "x2",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"x2"
+			]
+		},
+		{
+			"label": "prep-edit",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"editing"
+			]
+		},
+		{
+			"label": "prep-edit2",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"editing2"
+			]
+		},
+		{
+			"label": "before-create",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"before-create"
+			]
+		},
+		{
+			"label": "zz",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"zz"
+			]
+		},
+		{
+			"label": "aaa",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"aaa"
+			]
+		},
+		{
+			"label": "bbb",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"bbb"
+			]
+		},
+		{
+			"label": "prep",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"prep"
+			]
+		},
+		{
+			"label": "prep2",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"prep2"
+			]
+		},
+		{
+			"label": "noop2",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"noop2"
+			]
+		},
+		{
+			"label": "switching",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"switching-to-edit"
+			]
+		},
+		{
+			"label": "final-prep",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"final-prep"
+			]
+		},
+		{
+			"label": "edits-now",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"edits-now"
+			]
+		},
+		{
+			"label": "prep-patch",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"patching"
+			]
+		},
+		{
+			"label": "quick-fix",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"quick-fix"
+			]
+		},
+		{
+			"label": "insert-prompt",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"insert"
+			]
+		},
+		{
+			"label": "patch-head",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"patch-head"
+			]
+		}
+	]
+}
